@@ -1,0 +1,39 @@
+Metadata-Version: 2.4
+Name: jolybl13a
+Version: 0.0.2
+Summary: Package for data analysis
+Author: Johannes Allwang
+Author-email: Johannes Allwang <johannes@it-allwang.de>
+License-Expression: MIT
+Classifier: Programming Language :: Python :: 3
+Classifier: Operating System :: OS Independent
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Requires-Dist: numpy
+Requires-Dist: scipy
+Requires-Dist: pandas
+Requires-Dist: matplotlib
+Requires-Dist: PyQt6
+Requires-Dist: pyFAI
+Requires-Dist: fabio
+Requires-Dist: sasview
+Requires-Dist: pyqtgraph
+Requires-Dist: sasmodels
+Dynamic: author
+Dynamic: license-file
+
+# Johannes Allwang Polymer Analysis
+
+## Installation
+
+To install the library run:
+
+`
+pip install -e .
+`
+
+## TODOs:
+
+Write documentation.
+(You can see my website johannes-allwang.de for some example uses.)

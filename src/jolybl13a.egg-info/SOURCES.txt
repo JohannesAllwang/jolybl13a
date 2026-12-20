@@ -1,0 +1,10 @@
+LICENSE
+MANIFEST.in
+README.md
+pyproject.toml
+setup.py
+src/jolybl13a.egg-info/PKG-INFO
+src/jolybl13a.egg-info/SOURCES.txt
+src/jolybl13a.egg-info/dependency_links.txt
+src/jolybl13a.egg-info/requires.txt
+src/jolybl13a.egg-info/top_level.txt

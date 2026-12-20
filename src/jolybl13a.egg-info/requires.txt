@@ -1,0 +1,10 @@
+numpy
+scipy
+pandas
+matplotlib
+PyQt6
+pyFAI
+fabio
+sasview
+pyqtgraph
+sasmodels

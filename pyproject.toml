@@ -27,15 +27,12 @@ dependencies = [
     "pandas",
     "matplotlib",
     "PyQt6",
-    "MDAnalysis",
     "pyFAI",
+    "fabio",
     "sasview",
-    "mdtraj",
     "pyqtgraph",
     "sasmodels",
 ]
-[project.optional-dependencies]
-detector = ["pyFAI", "fabio"]
 
 
 [tool.setuptools.packages.find]
@@ -44,5 +41,6 @@ where = ["src"]
 
 [tool.setuptools.package-data]
 jolybl13a = [
-    "data/**/*"
+    "data/**/*",
+    "scripts/**/*",
 ]
