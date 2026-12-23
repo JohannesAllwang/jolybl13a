@@ -4,7 +4,7 @@ import pandas as pd
 import pyFAI
 import fabio
 
-from dataclasses import asdict, is_dataclass
+from dataclasses import dataclass, asdict, is_dataclass
 from typing import ClassVar
 
 from jolysec.sas.SAXS_Measurement import SAXS_Measurement
