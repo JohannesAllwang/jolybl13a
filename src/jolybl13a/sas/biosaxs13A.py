@@ -19,6 +19,7 @@ import os
 import re
 
 
+@dataclass
 class biosaxs13A(SAXS_Measurement):
     """
     SAXS_Measurement subclass with additional methods specific to
