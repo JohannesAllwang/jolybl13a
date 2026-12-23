@@ -7,8 +7,8 @@ import fabio
 from dataclasses import asdict, is_dataclass
 from typing import ClassVar
 
-from .SAXS_Measurement import SAXS_Measurement
-from .ms import Ms
+from jolysec.sas.SAXS_Measurement import SAXS_Measurement
+from jolysec.ms import Ms
 
 import h5py
 import datetime
