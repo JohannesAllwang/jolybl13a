@@ -1,0 +1,33 @@
+{% from "macros.html" import field, check, button %}
+<details class="border-b border-slate-300 py-2" open>
+  <summary class="font-semibold cursor-pointer">Gauss peak fit</summary>
+  <div class="grid gap-2 pt-2">
+    {{ field("g_n", "Number of peaks", v.g_n) }}
+    {{ field("g_wl", "UV wl (280 / 260,280 / 260-300)", v.g_wl, "text") }}
+    {{ field("g_q", "SAXS q (empty = I0, or qmin,qmax)", v.g_q, "text") }}
+    {{ field("g_shift_window", "Shift window (± s)", v.g_shift_window) }}
+    {{ field("g_scale_tol", "Scale tolerance", v.g_scale_tol) }}
+    {{ field("g_uv_weight", "UV weight", v.g_uv_weight) }}
+    {{ check("g_tau", "Exponential tail (EMG)", checks.g_tau) }}
+    {{ check("g_baseline", "Constant baseline", checks.g_baseline) }}
+    {{ check("g_align", "Fit shift", checks.g_align) }}
+    {{ check("g_scale", "Also fit scale", checks.g_scale) }}
+    {{ check("g_apply", "Apply alignment to SAXS", checks.g_apply) }}
+    {{ button("gauss_fit", "Run fit") }}
+  </div>
+</details>
+
+<details class="border-b border-slate-300 py-2" open>
+  <summary class="font-semibold cursor-pointer">Fit plot</summary>
+  <div class="grid gap-2 pt-2">
+    {{ field("g_show_wl", "Show UV wl", v.g_show_wl) }}
+    {{ field("g_xmin", "x min (s)", v.g_xmin) }}
+    {{ field("g_xmax", "x max (s)", v.g_xmax) }}
+    {{ check("g_components", "Show components", checks.g_components) }}
+    {{ check("g_rg", "Show autorg Rg", checks.g_rg) }}
+    {{ check("g_minutes", "x-axis in minutes", checks.g_minutes) }}
+    {{ button("gauss_plot", "Update plot") }}
+    {{ field("g_file", "Fit file", v.g_file, "text") }}
+    {{ button("gauss_save", "Save fit") }}
+  </div>
+</details>

@@ -1,0 +1,16 @@
+{% from "macros.html" import field, check, button, browse %}
+<details class="border-b border-slate-300 py-2" open>
+  <summary class="font-semibold cursor-pointer">UV</summary>
+  <div class="grid gap-2 pt-2">
+    {{ field("uv_path", "File", v.uv_path, "text") }}
+    {{ browse("uv_path") }}
+    {{ field("refwl", "refwl", v.refwl) }}
+    {{ field("outwl_from", "outwl from", v.outwl_from) }}
+    {{ field("outwl_to", "outwl to", v.outwl_to) }}
+    {{ field("alignment_time", "alignment time", v.alignment_time) }}
+    {{ field("mintime", "mintime", v.mintime) }}
+    {{ field("maxtime", "maxtime", v.maxtime) }}
+    {{ button("load_uv", "Load UV (.spc)") }}
+    {{ button("plot3d", "3D plot") }}
+  </div>
+</details>

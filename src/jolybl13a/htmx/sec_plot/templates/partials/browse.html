@@ -1,0 +1,18 @@
+{% if parent %}
+  <button type="button" class="block" hx-get="/browse?key={{ key }}&dir={{ parent|urlencode }}"
+          hx-target="#browse-{{ key }}" hx-swap="innerHTML">⬆ Up</button>
+{% endif %}
+{% macro pick(path, text) %}
+  <button type="button" class="block underline" data-p="{{ path }}"
+          onclick="document.querySelector('[name={{ key }}]').value = this.dataset.p">{{ text }}</button>
+{% endmacro %}
+{% if key == "saxs_dir" %}{{ pick(folder, "Use this folder") }}{% endif %}
+{% for name, path, is_dir in items %}
+  {% if is_dir %}
+    <button type="button" class="block" hx-get="/browse?key={{ key }}&dir={{ path|urlencode }}"
+            hx-target="#browse-{{ key }}" hx-swap="innerHTML">{{ name }}/</button>
+  {% elif key == "uv_path" %}
+    <button type="button" class="block underline" data-p="{{ path }}"
+            onclick="document.querySelector('[name=uv_path]').value = this.dataset.p">{{ name }}</button>
+  {% endif %}
+{% endfor %}

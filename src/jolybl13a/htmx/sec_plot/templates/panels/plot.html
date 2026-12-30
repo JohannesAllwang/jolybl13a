@@ -1,0 +1,14 @@
+{% from "macros.html" import field, check, button, browse %}
+<details class="border-b border-slate-300 py-2" >
+  <summary class="font-semibold cursor-pointer">Overview plot</summary>
+  <div class="grid gap-2 pt-2">
+    {{ field("wl_min", "UV wl min", v.wl_min) }}
+    {{ field("wl_max", "UV wl max", v.wl_max) }}
+    {{ field("plot_refwl", "UV refwl", v.plot_refwl) }}
+    {{ field("xmin", "x min (s)", v.xmin) }}
+    {{ field("xmax", "x max (s)", v.xmax) }}
+    {{ check("minutes", "x-axis in minutes", checks.minutes) }}
+    {{ field("label", "Label", v.label, "text") }}
+    {{ button("update_plot", "Update plot") }}
+  </div>
+</details>

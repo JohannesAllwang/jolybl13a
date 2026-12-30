@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SEC-SAXS / UV overview</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/htmx/2.0.4/htmx.min.js"></script>
+  <script src="https://cdn.plot.ly/plotly-{{ plotly_version }}.min.js"></script>
+  <style>
+    /* show only the options of the chosen alignment method */
+    body:not(:has(#method option:nth-child(1):checked)) .para { display: none }
+    body:not(:has(#method option:nth-child(3):checked)) .fit { display: none }
+    .htmx-request { opacity: .5; cursor: wait }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 text-sm" hx-headers='{"X-App": "1"}'>
+  {% block content %}{% endblock %}
+</body>
+</html>

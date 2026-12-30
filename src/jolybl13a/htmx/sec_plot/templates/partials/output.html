@@ -1,0 +1,14 @@
+{# Used on page load, and again (oob = swap by id) after every action #}
+<div id="plot" {% if oob %}hx-swap-oob="true"{% endif %}>
+  {% if plot_div %}
+    {{ plot_div|safe }}
+  {% elif plot_src %}
+    <img class="w-full" src="{{ plot_src }}" alt="plot">
+    <a class="underline" href="{{ plot_src }}" download="plot.png">Download PNG</a>
+  {% else %}
+    <p class="text-slate-500">Load UV and SAXS data, then update the plot.</p>
+  {% endif %}
+</div>
+<pre id="log" {% if oob %}hx-swap-oob="true"{% endif %}
+     class="h-52 overflow-auto flex flex-col-reverse bg-slate-900 text-slate-100 text-xs p-2 rounded"><span>{{ log_text }}</span></pre>
+<p id="result" {% if oob %}hx-swap-oob="true"{% endif %}>{{ result }}</p>

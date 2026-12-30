@@ -88,7 +88,7 @@ class biosaxs13A(SAXS_Measurement):
         return np.asarray(list(seqis), dtype=int)
 
     def get_ms(self,
-               path=None, file_prefix='waxs',
+               path=None, file_prefix=None,
                min_seqi=0, max_seqi=100000, q_beamstop=0.006,
                exclude_seqi=(), frame_time=None,
                angular_unit='A', time_source=None):
@@ -97,6 +97,7 @@ class biosaxs13A(SAXS_Measurement):
         Each measurement gets .seqi, .time and .datetime assigned
         (see class docstring).  frame_time=None reads it from the h5 file.
         """
+        file_prefix = 'waxs' if file_prefix is None else self.file_prefix
         SRC_DIR = Path(self.path) if path is None else Path(path)
         files = [(s, f) for s, f in self._seqi_files(SRC_DIR, file_prefix)
                  if min_seqi <= s <= max_seqi and s not in exclude_seqi]

@@ -1,0 +1,21 @@
+{% from "macros.html" import field, check, button, browse %}
+<details class="border-b border-slate-300 py-2" >
+  <summary class="font-semibold cursor-pointer">Alignment (UV → SAXS)</summary>
+  <div class="grid gap-2 pt-2">
+    <select id="method" name="method" class="border border-slate-300 rounded px-2 py-1 bg-white">
+      {% for m in ["From Para", "From H5", "Stochastic fit"] %}
+        <option {% if m == v.method %}selected{% endif %}>{{ m }}</option>
+      {% endfor %}
+    </select>
+    <div class="para">{{ check("refine", "Refine Para by fitting", checks.refine) }}</div>
+    <div class="fit grid gap-2">
+      {{ field("min_t", "min t (SAXS, s)", v.min_t) }}
+      {{ field("max_t", "max t (SAXS, s)", v.max_t) }}
+      {{ field("i0_min", "I0 min", v.i0_min) }}
+      {{ field("scale0", "scale0", v.scale0) }}
+      {{ field("shift0", "shift0", v.shift0) }}
+      {{ check("apply_shift", "Apply fitted shift to SAXS times", checks.apply_shift) }}
+    </div>
+    {{ button("align", "Align UV → SAXS") }}
+  </div>
+</details>

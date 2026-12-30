@@ -1,0 +1,9 @@
+{% from "macros.html" import field, check, button, browse %}
+<details class="border-b border-slate-300 py-2" >
+  <summary class="font-semibold cursor-pointer">State file</summary>
+  <div class="grid gap-2 pt-2">
+    {{ field("state_file", "File", v.state_file, "text") }}
+    {{ button("save_state", "Save state") }}
+    {{ button("load_state", "Load state") }}
+  </div>
+</details>

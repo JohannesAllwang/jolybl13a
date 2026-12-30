@@ -1,0 +1,24 @@
+{% macro field(name, label, value, type="number") %}
+<label class="grid grid-cols-[8rem_1fr] items-center gap-2">
+  {{ label }}
+  <input name="{{ name }}" type="{{ type }}" value="{{ value }}" {% if type == "number" %}step="any"{% endif %}
+         class="w-full min-w-0 border border-slate-300 rounded px-2 py-1 bg-white">
+</label>
+{% endmacro %}
+
+{% macro check(name, label, checked) %}
+<label class="flex gap-2">
+  <input type="checkbox" name="{{ name }}" {% if checked %}checked{% endif %}> {{ label }}
+</label>
+{% endmacro %}
+
+{% macro button(action, label) %}
+<button type="button" hx-post="/action/{{ action }}"
+        class="w-full rounded bg-teal-700 text-white py-1 hover:bg-teal-800">{{ label }}</button>
+{% endmacro %}
+
+{% macro browse(key) %}
+<button type="button" class="underline justify-self-end"
+        hx-get="/browse?key={{ key }}" hx-target="#browse-{{ key }}" hx-swap="innerHTML">Browse</button>
+<div id="browse-{{ key }}" class="max-h-48 overflow-auto"></div>
+{% endmacro %}

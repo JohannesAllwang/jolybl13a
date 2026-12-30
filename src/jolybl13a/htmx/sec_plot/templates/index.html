@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<form class="grid md:grid-cols-[22rem_1fr] gap-4 p-3" onsubmit="return false"
+      hx-include="this" hx-swap="none" hx-sync="this:drop">
+
+  <aside class="md:h-[calc(100vh-1.5rem)] overflow-auto pr-2">
+    {% include "panels/state.html" %}
+    {% include "panels/uv.html" %}
+    {% include "panels/saxs.html" %}
+    {% include "panels/alignment.html" %}
+    {% include "panels/plot.html" %}
+    <a href="/gauss" target="_blank" class="underline text-sm">Open Gauss fit tab</a>
+  </aside>
+
+  <main class="grid gap-2 content-start min-w-0">
+    {% include "partials/output.html" %}
+    {% if console %}
+      <input name="code" class="border border-slate-300 rounded px-2 py-1 font-mono"
+             placeholder="Python: state, cm, np"
+             hx-post="/action/console" hx-trigger="keydown[key=='Enter']">
+    {% endif %}
+  </main>
+</form>
+{% endblock %}
