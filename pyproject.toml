@@ -38,6 +38,8 @@ dependencies = [
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[project.scripts]
+jolybl13a-secapp = "jolybl13a.htmx.sec_plot.app:main"
 
 [tool.setuptools.package-data]
 jolybl13a = [

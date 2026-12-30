@@ -3,8 +3,14 @@ MANIFEST.in
 README.md
 pyproject.toml
 setup.py
+src/jolybl13a/__init__.py
 src/jolybl13a.egg-info/PKG-INFO
 src/jolybl13a.egg-info/SOURCES.txt
 src/jolybl13a.egg-info/dependency_links.txt
+src/jolybl13a.egg-info/entry_points.txt
 src/jolybl13a.egg-info/requires.txt
 src/jolybl13a.egg-info/top_level.txt
+src/jolybl13a/htmx/__init__.py
+src/jolybl13a/htmx/sec_plot/app.py
+src/jolybl13a/htmx/sec_plot/gauss.py
+src/jolybl13a/sas/biosaxs13A.py

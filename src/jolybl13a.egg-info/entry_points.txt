@@ -1,0 +1,2 @@
+[console_scripts]
+jolybl13a-secapp = jolybl13a.htmx.sec_plot.app:main

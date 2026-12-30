@@ -49,7 +49,7 @@ plot_div = ""
 templates = Environment(
     loader=FileSystemLoader(Path(__file__).parent / "templates"), autoescape=True)
 
-import jolybl13a.htmx.sec_plot import gauss
+from jolybl13a.htmx.sec_plot import gauss
 v.update(gauss.DEFAULTS)
 CHECKS.update(gauss.CHECKS)
 gauss_fit_result = None
@@ -307,10 +307,6 @@ def render(name, **extra):
     return templates.get_template(name).render(ctx)
 
 
-@app.get("/gauss", response_class=HTMLResponse)
-def gauss_page():
-    with lock:
-        return render("gauss.html", plot_src="", plot_div=gauss_div)
 
 
 # ---------------- routes ----------------
@@ -352,6 +348,11 @@ async def action(name: str, request: Request):
     data = dict(await request.form())
     return await run_in_threadpool(run, name, data, request)
 
+@app.get("/gauss", response_class=HTMLResponse)
+def gauss_page():
+    with lock:
+        return render("gauss.html", plot_src="", plot_div=gauss_div)
+
 
 def run(name, data, request):
     with lock:
@@ -370,3 +371,17 @@ def run(name, data, request):
         extra = dict(plot_src="", plot_div=gauss_div) if is_gauss else {}
         return HTMLResponse(render("partials/output.html", oob=True, **extra),
                             headers=headers)
+
+def main():
+    import argparse
+    import uvicorn
+
+    global ROOT
+    p = argparse.ArgumentParser(description="SEC-SAXS / UV web app")
+    p.add_argument("root", nargs="?", default=os.environ.get("SEC_DATA_ROOT", "."),
+                   help="data folder (default: current folder)")
+    p.add_argument("--port", type=int, default=8000)
+    args = p.parse_args()
+    ROOT = Path(args.root).resolve()
+    print(f"Data root: {ROOT}")
+    uvicorn.run(app, host="127.0.0.1", port=args.port)
